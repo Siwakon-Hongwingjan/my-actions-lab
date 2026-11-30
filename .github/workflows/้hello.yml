@@ -1,0 +1,9 @@
+name: Hello
+on: push
+
+jobs:
+    hello:
+        runs-on: ubuntu-latest
+        steps:
+            - name: ทักทาย
+            run: echo "สวัสดี Actions! commit คือ ${{ github.sha }}"
