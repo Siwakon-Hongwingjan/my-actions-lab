@@ -1,9 +1,17 @@
 name: Hello
+
 on: push
 
 jobs:
-    hello:
-        runs-on: ubuntu-latest
-        steps:
-            - name: ทักทาย
-            run: echo "สวัสดี Actions! commit คือ ${{ github.sha }}"
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ทักทาย
+        run: echo "สวัสดี Actions! commit คือ ${{ github.sha }}"
+
+      - name: ดูว่า runner มีอะไร
+        run: |
+          uname -a
+          python3 --version
+          pwd
+          ls
