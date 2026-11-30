@@ -23,7 +23,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }} # token อัตโนมัติ ไม่ต้องสร้างเอง
 
       - id: meta # สร้าง tag ให้อัตโนมัติ: sha, branch, v1.2.3
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ghcr.io/${{ github.repository }}
 
