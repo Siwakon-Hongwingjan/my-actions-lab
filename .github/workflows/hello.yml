@@ -10,6 +10,7 @@ jobs:
 
       - name: ทักทาย
         run: echo "สวัสดี Actions! commit คือ ${{ github.sha }}"
+        run: exit 1
 
       - name: ชื่อ branch
         run: echo "Branch นี้ตือ ${{ github.ref_name}}"
