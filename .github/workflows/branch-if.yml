@@ -1,0 +1,16 @@
+name: branch-if
+on: push
+
+jobs:
+  always:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          BRANCH: ${{ github.ref_name }}
+        run: echo "รันทุก branch (branch = $BRANCH)"
+
+  main-only:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "รันเฉพาะ main"
