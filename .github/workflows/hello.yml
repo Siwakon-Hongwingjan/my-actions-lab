@@ -1,17 +1,17 @@
-name: Hello
+# name: Hello
 
-on: push
+# on: push
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.v.outputs.version }} # ประกาศออกจาก job
-    steps:
-      - id: v
-        run: echo "version=1.2.3" >> "$GITHUB_OUTPUT" # เขียน output
-  use:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "${{ needs.build.outputs.version }}"
+# jobs:
+#   build:
+#     runs-on: ubuntu-latest
+#     outputs:
+#       version: ${{ steps.v.outputs.version }} # ประกาศออกจาก job
+#     steps:
+#       - id: v
+#         run: echo "version=1.2.3" >> "$GITHUB_OUTPUT" # เขียน output
+#   use:
+#     needs: build
+#     runs-on: ubuntu-latest
+#     steps:
+#       - run: echo "${{ needs.build.outputs.version }}"
