@@ -3,20 +3,15 @@ name: Hello
 on: push
 
 jobs:
-  hello:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }} # ประกาศออกจาก job
+    steps:
+      - id: v
+        run: echo "version=1.2.3" >> "$GITHUB_OUTPUT" # เขียน output
+  use:
+    needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: ทักทาย
-        run: exit 1
-
-      - name: ชื่อ branch
-        run: echo "Branch นี้ตือ ${{ github.ref_name}}"
-
-      - name: ดูว่า runner มีอะไร
-        run: |
-          uname -a
-          python3 --version
-          pwd
-          ls
+      - run: echo "${{ needs.build.outputs.version }}"
