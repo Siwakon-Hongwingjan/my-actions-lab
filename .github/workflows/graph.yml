@@ -1,0 +1,19 @@
+name: graph
+on: [push, workflow_dispatch]
+
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 10 && echo "a done"
+
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 15 && echo "b done"
+
+  c:
+    needs: [a, b]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "c runs after a and b"
