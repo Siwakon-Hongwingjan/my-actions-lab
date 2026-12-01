@@ -1,0 +1,19 @@
+name: artifact
+on: [push, workflow_dispatch]
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create report.txt
+        run: |
+          {
+            echo "generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "commit:    $GITHUB_SHA"
+          } > report.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report.txt
+          retention-days: 7
