@@ -65,7 +65,7 @@ jobs:
 
       # สแกน image ที่ push แล้ว (PR ไม่ push จึงข้าม)
       - if: github.event_name != 'pull_request'
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@915b19bbe73b92a6cf82a1bc12b087c9a19a5fe2 # v0.28.0
         with:
           image-ref: ghcr.io/${{ github.repository }}:${{ github.sha }}
           severity: CRITICAL
