@@ -2,7 +2,6 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_call: # ให้ workflow อื่นเรียกใช้ได้
 
 permissions:
