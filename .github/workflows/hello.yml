@@ -11,6 +11,9 @@ jobs:
       - name: ทักทาย
         run: echo "สวัสดี Actions! commit คือ ${{ github.sha }}"
 
+      - name: ชื่อ branch
+        run: echo "Branch นี้ตือ ${{ github.ref_name}}"
+
       - name: ดูว่า runner มีอะไร
         run: |
           uname -a
