@@ -9,7 +9,6 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: ทักทาย
-        run: echo "สวัสดี Actions! commit คือ ${{ github.sha }}"
         run: exit 1
 
       - name: ชื่อ branch
