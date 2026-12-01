@@ -1,0 +1,45 @@
+# บทที่ 7: DevSecOps = สแกนความปลอดภัยอัตโนมัติ
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 2 * * 1" # ทุกวันจันทร์ 02:00 UTC สแกนซ้ำเผื่อมีช่องโหว่ใหม่
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # ต้องการ history ทั้งหมดเพื่อหา secret ที่เคย commit
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  codeql: # SAST: วิเคราะห์โค้ดหาช่องโหว่
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # อัปโหลดผลไปแท็บ Security
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: python
+      - uses: github/codeql-action/analyze@v3
+
+  trivy: # SCA: หา CVE ใน dependency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          severity: HIGH,CRITICAL
+          exit-code: "1" # เจอ HIGH/CRITICAL → fail
