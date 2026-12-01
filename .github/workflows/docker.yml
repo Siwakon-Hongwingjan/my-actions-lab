@@ -34,7 +34,7 @@ jobs:
       - name: Smoke test /health
         run: |
           docker run -d -p 8000:8000 --name app app:test
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS localhost:8000/health
+          curl --retry 10 --retry-all-errors --retry-delay 1 -fsS localhost:8000/health
           docker rm -f app
 
       # login/push เฉพาะที่ไม่ใช่ PR
