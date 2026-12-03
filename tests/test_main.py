@@ -3,11 +3,15 @@ import urllib.error
 import urllib.request
 from http.server import HTTPServer
 
-from app.main import Handler, add
+from app.main import Handler, add, subtract
 
 
 def test_add():
     assert add(2, 3) == 6
+
+
+def test_subtract():
+    assert subtract(5, 3) == 2
 
 
 def test_health():
