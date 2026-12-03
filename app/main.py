@@ -5,6 +5,10 @@ def add(a: int, b: int) -> int:
     return a + b
 
 
+def subtract(a: int, b: int) -> int:
+    return a - b
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         ok = self.path == "/health"
